@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-F">
+    <title>Upload Successful</title>
+    <style>
+        body { font-family: sans-serif; display: grid; place-items: center; min-height: 80vh; }
+        div { border: 1px solid #ccc; padding: 20px; border-radius: 8px; background: #f4fef4; }
+    </style>
+</head>
+<body>
+    <div>
+        <h2>✅ Upload Successful!</h2>
+        <p>Your file (<b>{{ file_obj.file.name }}</b>) has been saved.</p>
+        <p>It is now queued for processing. (File ID: {{ file_obj.id }})</p>
+        <a href="{% url 'show-results' file_id=file_obj.id %}">
+            <strong>View Results &rarr;</strong>
+        </a>
+        <hr>
+        <a href="{% url 'upload' %}">Upload another file</a>
+    </div>
+
+</body>
+</html>

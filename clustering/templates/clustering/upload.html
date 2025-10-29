@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Trajectory File</title>
+    <style>
+        body { font-family: sans-serif; display: grid; place-items: center; min-height: 80vh; }
+        form { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h2>Upload Your GNSS Trajectory File (.csv)</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="file" required>
+        <button type="submit">Upload and Process</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cluster Results</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .cluster-0 { background-color: #fcfcce; }
+        .cluster-1 { background-color: #cceefc; }
+        .cluster-2 { background-color: #d7fccd; }
+        .cluster-else { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h2>Cluster Results for: {{ file_obj.file.name }}</h2>
+    <p>Status: <strong>{{ file_obj.status }}</strong></p>
+    <a href="{% url 'upload' %}">&larr; Upload a new file</a>
+    <hr>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Trajectory ID</th>
+                <th>Assigned Cluster</th>
+                <th>Avg Speed (km/h)</th>
+                <th>Max Altitude (m)</th>
+                <th>Altitude Change (m)</th>
+                <th>Duration (s)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in clusters %}
+                {% if item.cluster_label == 0 %}
+                    <tr class="cluster-0">
+                {% elif item.cluster_label == 1 %}
+                    <tr class="cluster-1">
+                {% elif item.cluster_label == 2 %}
+                    <tr class="cluster-2">
+                {% else %}
+                    <tr class="cluster-else">
+                {% endif %}
+                    <td>{{ item.trajectory_id }}</td>
+                    <td><strong>{{ item.cluster_label }}</strong></td>
+                    <td>{{ item.avg_speed_kmh|floatformat:2 }}</td>
+                    <td>{{ item.max_altitude_m|floatformat:0 }}</td>
+                    <td>{{ item.total_altitude_change_m|floatformat:0 }}</td>
+                    <td>{{ item.duration_sec|floatformat:0 }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

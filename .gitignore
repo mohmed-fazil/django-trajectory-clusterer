@@ -1,0 +1,16 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Django database file
+db.sqlite3
+
+# Uploaded media files
+# (We don't want to back up user-uploaded data to Git)
+uploads/
+
+# OS-specific files
+.DS_Store
